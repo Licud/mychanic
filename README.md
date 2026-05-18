@@ -1,4 +1,4 @@
 # mychanic
 Python app that just does..stuff
 
-btw, claude generated code as I just needed something fast :P 
+disclaimer that I had claude generate the entire code as I just needed something fast :P 
