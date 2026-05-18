@@ -1,0 +1,74 @@
+{
+  "variables": {
+    "staging": "C:/deploy/staging",
+    "production": "C:/deploy/production",
+    "artifacts_zip": "myapp_artifacts.zip",
+    "service_exe": "MyApp.Service.exe"
+  },
+  "steps": [
+    {
+      "action": "delete_all_except",
+      "settings": {
+        "path": "%staging%",
+        "keep": "%artifacts_zip%"
+      }
+    },
+    {
+      "action": "extract_zip",
+      "settings": {
+        "path": "%staging%/%artifacts_zip%",
+        "destination": "%staging%"
+      }
+    },
+    {
+      "action": "extract_all_zips",
+      "settings": {
+        "path": "%staging%",
+        "skip": ["%artifacts_zip%"]
+      }
+    },
+    {
+      "action": "delete_matching",
+      "settings": {
+        "path": "%staging%",
+        "pattern": "*.zip",
+        "skip": ["%artifacts_zip%"]
+      }
+    },
+    {
+      "action": "copy",
+      "settings": {
+        "source": "C:/configs/appsettings.json",
+        "destination": "%staging%/service/appsettings.json"
+      }
+    },
+    {
+      "action": "run_command",
+      "settings": {
+        "command": "%production%/Service/%service_exe% -u",
+        "ignore_errors": true
+      }
+    },
+    {
+      "action": "delete",
+      "settings": { "path": "%production%/Service" }
+    },
+    {
+      "action": "create_folder",
+      "settings": { "path": "%production%/Service" }
+    },
+    {
+      "action": "copy",
+      "settings": {
+        "source": "%staging%/service",
+        "destination": "%production%/Service"
+      }
+    },
+    {
+      "action": "run_command",
+      "settings": {
+        "command": "%production%/Service/%service_exe% -i"
+      }
+    }
+  ]
+}
